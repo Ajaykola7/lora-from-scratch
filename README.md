@@ -140,9 +140,11 @@ The tests need no data. To train, download `TinyStoriesV2-GPT4-train.txt` and `T
 `../datasets/tinystories/download`.
 
 ```bash
-python3 train_base.py                  # the base model
-python3 finetune.py --run lora-8       # or any other run listed at the top of finetune.py
-python3 evaluate.py                    # every run side by side, and the checks on the adapters
+python3 train_base.py                    # the base model
+python3 finetune.py --run full           # evaluate.py needs the saved weights of these three runs
+python3 finetune.py --run lora-8
+python3 finetune.py --run shout-lora-8   # every other run is listed at the top of finetune.py
+python3 evaluate.py                      # every run side by side, and the checks on the adapters
 python3 scripts/plot.py
 ```
 

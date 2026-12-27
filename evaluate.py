@@ -95,6 +95,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=pathlib.Path, default=data.DATA)
     arguments = parser.parse_args()
+    missing = [name for name in ("base", *finetune.SAVED) if not (ROOT / f"weights/{name}.pt").exists()]
+    if missing:
+        parser.error(f"no saved weights for: {', '.join(missing)}. Train them first: python3 train_base.py for base, "
+                     "python3 finetune.py --run NAME for each of the others.")
     device = pick_device()
     tokenizer, folder = data.prepare(arguments.data, rewrites=("piglatin", "shout"))
     words = finetune.english_words(arguments.data)
